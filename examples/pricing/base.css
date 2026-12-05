@@ -1,0 +1,7 @@
+body{margin:0;font:16px/1.5 -apple-system,'Segoe UI',sans-serif;background:#f3f1ec;color:#1f2430}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#1f2430;color:#f3f1ec}
+nav a{color:inherit;margin-left:24px;text-decoration:none}
+.hero{padding:64px 40px 40px} h1{font-size:44px;line-height:1.1;margin:0 0 12px;max-width:16ch}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 40px 60px}
+.plan{background:#fffdf8;border-radius:14px;padding:24px} .price{font-size:34px;font-weight:700}
+.btn{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;background:#c2410c;color:#fff;text-decoration:none}

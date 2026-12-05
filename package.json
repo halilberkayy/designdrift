@@ -1,0 +1,57 @@
+{
+  "name": "designdrift",
+  "version": "0.1.0",
+  "description": "Find where your built app drifts from the design. Compare a Figma frame or reference screenshot with a real screenshot and get a visual diff report.",
+  "type": "module",
+  "bin": {
+    "designdrift": "bin/designdrift.js"
+  },
+  "exports": {
+    ".": "./src/compare.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "visual-regression",
+    "visual-testing",
+    "figma",
+    "design-qa",
+    "screenshot",
+    "diff",
+    "pixelmatch",
+    "playwright",
+    "cli"
+  ],
+  "author": "Halil Berkay Şahin (https://github.com/halilberkayy)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/halilberkayy/designdrift.git"
+  },
+  "homepage": "https://github.com/halilberkayy/designdrift#readme",
+  "bugs": "https://github.com/halilberkayy/designdrift/issues",
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@10.11.0"
+}
