@@ -1,8 +1,12 @@
 # Designdrift
 
-The design said 12px radius and 44px headings. The build shipped 4px and 40px, and nobody noticed until the designer did. Designdrift puts the design and the real app on top of each other and shows you exactly where they drifted apart.
+[![Designdrift: see where the build drifted from the design](docs/social-preview.png)](https://halilberkayy.github.io/designdrift/)
 
-![Designdrift report in diff mode, with numbered regions where the built page differs from the design](docs/report-diff.png)
+[![CI](https://github.com/halilberkayy/designdrift/actions/workflows/ci.yml/badge.svg)](https://github.com/halilberkayy/designdrift/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-339933.svg)
+
+**Compare your Figma design with the real app.** Designdrift is a free, open source visual testing CLI for design QA: give it a Figma frame or mockup and a screenshot or live URL, and get a visual diff report with numbered drift regions. Website and live report: [halilberkayy.github.io/designdrift](https://halilberkayy.github.io/designdrift/).
+
+The design said 12px radius and 44px headings. The build shipped 4px and 40px, and nobody noticed until the designer did. Designdrift puts the design and the real app on top of each other and shows you exactly where they drifted apart.
 
 Free, open source, runs on your machine. Give it a Figma frame or a reference screenshot, and a screenshot or a live URL of your app.
 
@@ -19,15 +23,19 @@ FIGMA_TOKEN=... npx github:halilberkayy/designdrift \
 ```
 
 ```
-  2.61% of pixels differ (20,715 px), 13 regions
-    #1  384×136 at 40,128  (7,906 px)
-    #2  144×64 at 824,520  (3,170 px)
+  3.82% of pixels differ (30,315 px), 14 regions
+    #1  1200×13 at 0,648  (9,600 px)
+    #2  384×136 at 40,128  (7,906 px)
+    #3  144×64 at 824,520  (3,170 px)
     ...
+  note: Heights differ: design 661px, actual 653px. The shorter one is padded, so the extra area shows up as drift.
 
   Report: designdrift-report/index.html
 ```
 
 ## The report
+
+![Designdrift report in diff mode, with numbered regions where the built page differs from the design](docs/report-diff.png)
 
 A static folder (`index.html`, `design.png`, `actual.png`, `diff.png`, `result.json`) you can open locally, upload as a CI artifact or drop on any static host.
 
@@ -117,6 +125,20 @@ npx serve examples/pricing &
 npx github:halilberkayy/designdrift examples/pricing/design.png http://localhost:3000/built.html --open
 ```
 
+## FAQ
+
+**How is this different from Percy, Chromatic or Playwright snapshot tests?**
+Those compare a page with its own earlier screenshots to catch regressions. Designdrift compares the page with the design it was built from, to catch places where it never matched. It runs locally, needs no account and keeps no baseline history.
+
+**Can it compare a Figma design with my website?**
+Yes. Copy the frame's link, set a Figma personal access token as `FIGMA_TOKEN`, and pass the link and your page URL. The page is captured at the frame's size.
+
+**Does it work with Sketch, Penpot, Adobe XD or a designer's screenshot?**
+Yes. Any exported image works as the design side.
+
+**Is it pixel perfect or does it allow tolerance?**
+Both. The default color threshold ignores tiny rendering differences and anti-aliasing. Lower `--threshold` for stricter checks, or use `--fail-above` to allow a small percentage before CI fails.
+
 ## Built on
 
 [pixelmatch](https://github.com/mapbox/pixelmatch) for the pixel comparison, [sharp](https://github.com/lovell/sharp) for decoding and resizing, [Playwright](https://playwright.dev) for page capture.
@@ -124,6 +146,10 @@ npx github:halilberkayy/designdrift examples/pricing/design.png http://localhost
 ## Requirements
 
 Node.js 22 or newer.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

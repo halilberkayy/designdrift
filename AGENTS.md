@@ -1,7 +1,7 @@
-<!-- groundfile:start hash=c47cdc86272a -->
+<!-- groundfile:start hash=375ab8d03d13 -->
 # designdrift
 
-The design said 12px radius and 44px headings. The build shipped 4px and 40px, and nobody noticed until the designer did. Designdrift puts the design and the real app on top of each other and shows you exactly where they drifted apart.
+Compare your Figma design with the real app. Designdrift is a free, open source visual testing CLI for design QA: give it a Figma frame or mockup and a screenshot or live URL, and get a visual diff report with numbered drift regions.
 
 ## Stack
 
@@ -22,10 +22,11 @@ Before you call a change done, run `pnpm test` and make sure it passes.
 
 ## Project layout
 
-- `.github/`: CI workflows and GitHub config (1 file).
+- `.github/`: CI workflows and GitHub config (6 files).
+- `assets/`: images, fonts and other assets (1 file).
 - `bin/` (1 file).
-- `docs/`: documentation (2 files).
-- `examples/`: usage examples (4 files).
+- `docs/`: documentation (19 files).
+- `examples/`: usage examples (5 files).
 - `src/`: source code (3 files).
 - `test/`: tests (1 file).
 
@@ -33,6 +34,7 @@ Before you call a change done, run `pnpm test` and make sure it passes.
 
 - ES modules (`"type": "module"`)
 - Node.js >=22
+- Keep `CHANGELOG.md` updated for user-facing changes
 - Match the style of the surrounding code before introducing a new pattern.
 
 ## Tests

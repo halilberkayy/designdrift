@@ -93,7 +93,8 @@ async function main() {
   ]);
   const { images, ...summary } = result;
   const json = { ...summary, failAbove, passed: failAbove == null ? null : result.mismatch <= failAbove, report: path.join(out, 'index.html') };
-  await writeFile(path.join(out, 'result.json'), `${JSON.stringify(json, null, 2)}\n`);
+  // The file on disk stays portable: no absolute paths from this machine.
+  await writeFile(path.join(out, 'result.json'), `${JSON.stringify({ ...json, report: 'index.html' }, null, 2)}\n`);
 
   if (v.json) process.stdout.write(`${JSON.stringify(json, null, 2)}\n`);
   else {

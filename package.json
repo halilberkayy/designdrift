@@ -22,10 +22,13 @@
   "keywords": [
     "visual-regression",
     "visual-testing",
+    "visual-diff",
     "figma",
     "design-qa",
+    "pixel-perfect",
     "screenshot",
-    "diff",
+    "screenshot-testing",
+    "image-diff",
     "pixelmatch",
     "playwright",
     "cli"
@@ -36,7 +39,7 @@
     "type": "git",
     "url": "git+https://github.com/halilberkayy/designdrift.git"
   },
-  "homepage": "https://github.com/halilberkayy/designdrift#readme",
+  "homepage": "https://halilberkayy.github.io/designdrift/",
   "bugs": "https://github.com/halilberkayy/designdrift/issues",
   "dependencies": {
     "pixelmatch": "^8.0.0",

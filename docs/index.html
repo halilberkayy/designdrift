@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designdrift: compare your Figma design with the real app (visual diff)</title>
+<meta name="description" content="Designdrift compares a Figma frame or design mockup with a screenshot or live URL of your app and shows where the build drifted: slider, onion skin, diff and numbered regions. Free, open source visual testing CLI.">
+<link rel="canonical" href="https://halilberkayy.github.io/designdrift/">
+<meta name="theme-color" content="#eceef2">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Designdrift">
+<meta property="og:title" content="Designdrift: see where the build drifted from the design">
+<meta property="og:description" content="Figma frame or mockup vs the real app. A visual diff report with numbered regions, free and local.">
+<meta property="og:url" content="https://halilberkayy.github.io/designdrift/">
+<meta property="og:image" content="https://halilberkayy.github.io/designdrift/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Designdrift: a design and a built pricing page compared with a slider, 3.82 percent of pixels drifted">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/familjen-400-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Designdrift","url":"https://halilberkayy.github.io/designdrift/","description":"A command-line visual testing tool that compares a Figma frame or design mockup with a screenshot or live page of the real app and reports where the build drifted from the design.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.1.0","softwareRequirements":"Node.js 22 or newer; Playwright for capturing web pages","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","image":"https://halilberkayy.github.io/designdrift/social-preview.png","downloadUrl":"https://github.com/halilberkayy/designdrift","author":{"@id":"#author"}},
+{"@type":"SoftwareSourceCode","name":"Designdrift source code","codeRepository":"https://github.com/halilberkayy/designdrift","programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@id":"#author"}},
+{"@type":"Person","@id":"#author","name":"Halil Berkay Şahin","url":"https://github.com/halilberkayy"}
+]}
+</script>
+<style>
+@font-face{font-family:'Familjen Grotesk';src:url(fonts/familjen-400-700-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(fonts/instrument-400-700-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-400-normal.woff2) format('woff2');font-weight:400 600;font-display:swap}
+:root{--bg:#eceef2;--surface:#f8f9fb;--ink:#1a1f29;--muted:#535b6a;--line:#d5d9e0;--drift:#d81b58;--drift-dark:#b3134a;--alt:#1466d8;
+  --display:'Familjen Grotesk',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+img{max-width:100%;height:auto}
+.hero>*,.head>*,.bench>*,.split>*,.two>*,.ci>*,.views>*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--drift-dark)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--drift);outline-offset:3px;border-radius:6px}
+code{font-family:var(--mono);font-size:.88em}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+header.nav{position:sticky;top:0;z-index:10;background:rgb(236 238 242 / .94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--display);text-decoration:none;color:var(--ink)}
+.brand img{width:30px;height:30px}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)} .nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;font:600 15px var(--body);padding:10px 16px;border-radius:10px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .14s, transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--drift);color:#fff} .btn-primary:hover{background:var(--drift-dark)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)} .btn-ghost:hover{border-color:var(--ink)}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;padding:56px 0 32px}
+h1{font:700 clamp(42px,5.4vw,70px)/1.02 var(--display);letter-spacing:-.025em;max-width:14ch}
+.lead{font-size:19px;line-height:1.5;color:var(--muted);max-width:40ch}
+.cmd{margin-top:22px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 7px 7px 16px}
+.cmd code{white-space:normal!important;overflow-wrap:break-word;line-height:1.5;font-size:15px;color:var(--drift-dark);flex:1;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.actions{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.bench{display:grid;grid-template-columns:1fr 280px;gap:20px;padding-bottom:88px}
+.viewer{background:var(--surface);border-radius:12px;box-shadow:0 1px 0 var(--line),0 24px 60px rgb(26 31 41 / .12);padding:14px}
+.stage{position:relative;border-radius:8px;overflow:hidden;background:#fff;aspect-ratio:1200/661}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.stage .top{clip-path:inset(0 var(--cut,50%) 0 0)}
+.divider{position:absolute;top:0;bottom:0;left:calc(100% - var(--cut,50%));width:3px;margin-left:-1px;background:var(--drift);pointer-events:none}
+.box{position:absolute;border:2px solid var(--drift);border-radius:3px;pointer-events:none;transition:box-shadow .18s}
+.box.on{box-shadow:0 0 0 4px rgb(216 27 88 / .3),0 0 0 9999px rgb(26 31 41 / .35)}
+.box span{position:absolute;top:-1px;left:-1px;transform:translateY(-100%);background:var(--drift);color:#fff;font:700 11px var(--body);padding:1px 5px;border-radius:3px 3px 3px 0}
+.controls{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:14px;color:var(--muted)}
+.controls input{flex:1;accent-color:var(--drift)}
+.side{background:var(--surface);border-radius:12px;box-shadow:0 1px 0 var(--line);padding:20px}
+.score{font:700 46px/1 var(--display);letter-spacing:-.02em}
+.score+p{color:var(--muted);font-size:15px;margin-top:6px}
+.side h2{font:600 14px var(--body);color:var(--muted);margin:22px 0 8px;max-width:none}
+.side ol{list-style:none;padding:0;display:grid;gap:2px}
+.side button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr;width:100%;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.side button:hover,.side button[aria-pressed="true"]{background:rgb(216 27 88 / .09)}
+.side button:focus-visible{outline:2px solid var(--drift)}
+.side button b{color:var(--drift-dark);font-variant-numeric:tabular-nums}
+.side .full{display:inline-block;margin-top:16px;font-size:15px}
+section{padding:96px 0}
+h2{font:700 clamp(30px,3.6vw,44px)/1.08 var(--display);letter-spacing:-.02em;max-width:20ch}
+.sub{margin-top:14px;color:var(--muted);max-width:62ch;font-size:18px}
+.views{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;margin-top:36px}
+.views img{width:100%;border-radius:12px;box-shadow:0 24px 60px rgb(26 31 41 / .15)}
+.views dl{display:grid;gap:18px}
+.views dt{font:700 20px var(--display)} .views dd{color:var(--muted)}
+table{margin-top:30px;width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:14px 18px;vertical-align:top}
+th{font-size:14px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+tbody tr+tr td{border-top:1px solid var(--line)}
+td code{white-space:nowrap}
+.dark{background:var(--ink);color:#e6e9ef}
+.dark h2{color:#fff}.dark .sub{color:#aab1bf}
+.ci{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:36px;align-items:start}
+pre{background:#11151c;color:#e6e9ef;border-radius:12px;padding:22px 24px;overflow-x:auto;font:14px/1.7 var(--mono)}
+pre .c{color:#8a93a3}
+.fair{display:grid;gap:18px}
+.fair b{display:block;color:#fff;font:700 18px var(--display)}
+.fair p{color:#aab1bf;font-size:16px}
+.faq>*{max-width:820px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 20px var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';color:var(--drift)}
+details[open] summary::after{content:'−'}
+details p{margin-top:10px;color:var(--muted);max-width:68ch}
+footer{padding:36px 0 56px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media (max-width:980px){.head{grid-template-columns:1fr;align-items:start}.bench{grid-template-columns:1fr}.views,.ci{grid-template-columns:1fr}.nav nav a.opt{display:none}}
+@media (max-width:560px){.nav nav{display:none}.nav .btn{margin-left:auto}th,td{padding:12px}}
+@media (max-width:600px){td code{white-space:normal;overflow-wrap:anywhere}th,td{padding-right:10px}}
+@media (max-width:560px){.cmd{flex-wrap:wrap;padding:12px}.cmd code{flex-basis:100%;white-space:normal!important;overflow-wrap:break-word}.cmd button{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.box{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="30" height="30">Designdrift</a>
+  <nav aria-label="Main"><a class="opt" href="#views">Report</a><a class="opt" href="#ci">CI</a><a href="#faq">FAQ</a><a href="https://github.com/halilberkayy/designdrift">GitHub</a></nav>
+  <a class="btn btn-primary" href="#install">Install</a>
+</div></header>
+
+<main>
+<div class="wrap head">
+  <h1>See where the build drifted from the design.</h1>
+  <div>
+    <p class="lead">Compare a Figma frame or mockup with your real app and get a visual diff report. Free, local, open source.</p>
+    <div class="cmd" id="install"><code>npx github:halilberkayy/designdrift design.png http://localhost:3000</code><button class="btn btn-primary" data-copy="npx github:halilberkayy/designdrift design.png http://localhost:3000">Copy</button></div>
+  </div>
+</div>
+
+<div class="wrap bench">
+  <figure class="viewer">
+    <div class="stage" id="stage">
+      <img src="demo/actual.png" alt="The built pricing page" width="1200" height="661">
+      <img class="top" src="demo/design.png" alt="The pricing page design" width="1200" height="661">
+      <div class="divider"></div>
+    </div>
+    <div class="controls"><span>Design</span><input id="cut" type="range" min="0" max="100" value="50" aria-label="Move between design and build"><span>Build</span></div>
+  </figure>
+  <aside class="side" aria-label="Drift summary">
+    <div class="score">3.82%</div>
+    <p>of pixels drifted in the bundled pricing example: button radius, padding, heading size and one price.</p>
+    <h2>Regions, largest first</h2>
+    <ol id="regions"></ol>
+    <a class="full" href="demo/">Open the full report</a>
+  </aside>
+</div>
+
+<section id="views" class="wrap" style="padding-top:8px">
+  <h2>A report you open in the browser</h2>
+  <p class="sub">A static folder with <code>index.html</code>, the three images and <code>result.json</code>. Open it locally, attach it to a pull request as a CI artifact, or host it anywhere.</p>
+  <div class="views">
+    <img src="report-diff.png" alt="Designdrift report in diff mode with numbered regions" loading="lazy" width="1440" height="900">
+    <dl>
+      <div><dt>Slider</dt><dd>Drag between the design and the build.</dd></div>
+      <div><dt>Onion skin</dt><dd>Fade the build over the design to catch one-pixel shifts.</dd></div>
+      <div><dt>Diff</dt><dd>Changed pixels in red, darker ones in blue, anti-aliasing in yellow.</dd></div>
+      <div><dt>Regions</dt><dd>Changes grouped into numbered boxes. Click one to spotlight it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Bring the design from anywhere</h2>
+  <p class="sub">Either side of the comparison can be any of these.</p>
+  <table>
+    <thead><tr><th>Input</th><th>Example</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Image file</td><td><code>design.png</code></td><td>PNG, JPEG, WebP, AVIF. Exports from Figma, Sketch, Penpot or Adobe XD work.</td></tr>
+      <tr><td>Web page</td><td><code>http://localhost:3000/pricing</code></td><td>Captured with Playwright at the design's size, fonts loaded, animations frozen.</td></tr>
+      <tr><td>Figma frame</td><td><code>figma.com/design/…?node-id=12-34</code></td><td>Exported through the Figma REST API with a personal access token in <code>FIGMA_TOKEN</code>.</td></tr>
+      <tr><td>Image URL</td><td><code>https://cdn.example.com/mock.png</code></td><td>Downloaded as is.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="ci" class="dark"><div class="wrap">
+  <h2>Catch drift before review, in CI</h2>
+  <p class="sub">Set a limit and Designdrift exits with code 1 when the build drifts past it. Upload the report so reviewers can see where.</p>
+  <div class="ci">
+<pre><span class="c"># .github/workflows/design.yml (steps)</span>
+- run: npx playwright install --with-deps chromium
+- run: npx github:halilberkayy/designdrift \
+    design/pricing.png http://localhost:3000/pricing \
+    --fail-above 1
+- uses: actions/upload-artifact@v7
+  if: always()
+  with:
+    name: designdrift-report
+    path: designdrift-report</pre>
+    <div class="fair">
+      <div><b>Retina against 1x</b><p>The build is scaled to the design's width. <code>--scale 2</code> exports Figma and captures pages at 2x.</p></div>
+      <div><b>Clocks, avatars, ads</b><p><code>--ignore x,y,w,h</code> skips regions that always change.</p></div>
+      <div><b>Noise</b><p><code>--threshold</code> sets how different a color must be. Anti-aliased edges are ignored by default.</p></div>
+      <div><b>One component</b><p><code>--selector ".pricing-card"</code> captures only that element.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" class="wrap faq">
+  <h2>Questions</h2>
+  <div style="margin-top:28px">
+    <details><summary>How is this different from Percy, Chromatic or Playwright snapshots?</summary><p>Those compare a page with its own earlier screenshots to catch regressions. Designdrift compares the page with the design it was built from, to catch places where it never matched. It runs locally, needs no account, and keeps no baseline history.</p></details>
+    <details><summary>Can it compare a Figma design with my website?</summary><p>Yes. Copy the frame's link (right-click, Copy link to selection), set a Figma personal access token as <code>FIGMA_TOKEN</code>, and pass the link and your page URL. The page is captured at the frame's size.</p></details>
+    <details><summary>Does it work with Sketch, Penpot or a screenshot from a designer?</summary><p>Yes. Any exported image works as the design side. Figma links are a shortcut, not a requirement.</p></details>
+    <details><summary>How are drift regions found?</summary><p>Pixels that differ are grouped on an 8-pixel grid and joined when they are close, so one moved button reads as one or two boxes, not hundreds of dots. Regions are sorted by how many pixels changed.</p></details>
+    <details><summary>Is it pixel perfect or does it allow tolerance?</summary><p>Both. The default color threshold ignores tiny rendering differences and anti-aliasing. Lower <code>--threshold</code> for stricter checks, or use <code>--fail-above</code> to allow a small percentage before failing.</p></details>
+  </div>
+</section>
+
+<section class="wrap" style="border-top:1px solid var(--line)">
+  <h2>Check your build against the design</h2>
+  <div class="cmd" style="max-width:640px"><code>npx github:halilberkayy/designdrift design.png http://localhost:3000</code><button class="btn btn-primary" data-copy="npx github:halilberkayy/designdrift design.png http://localhost:3000">Copy</button></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Designdrift is MIT licensed. Built on pixelmatch, sharp and Playwright. Made by <a href="https://github.com/halilberkayy">Halil Berkay Şahin</a>.</span>
+  <span>Also by the author: <a href="https://halilberkayy.github.io/shipstory/">Shipstory</a> (a repo's year as a story), <a href="https://halilberkayy.github.io/groundfile/">Groundfile</a> (AGENTS.md generator)</span>
+</div></footer>
+
+<script>
+const stage = document.getElementById('stage');
+const cut = document.getElementById('cut');
+cut.addEventListener('input', () => stage.style.setProperty('--cut', (100 - cut.value) + '%'));
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => (b.textContent = 'Copy'), 1600);
+  });
+}
+fetch('demo/result.json').then((r) => r.json()).then((R) => {
+  const list = document.getElementById('regions');
+  let active = null;
+  const pct = (v, t) => (v / t * 100) + '%';
+  const boxes = R.regions.slice(0, 6).map((r) => {
+    const d = document.createElement('div');
+    d.className = 'box';
+    d.style.cssText = 'left:' + pct(r.x, R.width) + ';top:' + pct(r.y, R.height) + ';width:' + pct(r.w, R.width) + ';height:' + pct(r.h, R.height);
+    const s = document.createElement('span'); s.textContent = r.id; d.append(s); stage.append(d);
+    const li = document.createElement('li'); const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    const n = document.createElement('b'); n.textContent = '#' + r.id;
+    const t = document.createElement('span'); t.textContent = r.w + '×' + r.h + ' at ' + r.x + ',' + r.y;
+    b.append(n, t); li.append(b); list.append(li);
+    b.addEventListener('click', () => {
+      active = active === r.id ? null : r.id;
+      boxes.forEach(([box, btn, id]) => { box.classList.toggle('on', id === active); btn.setAttribute('aria-pressed', String(id === active)); });
+    });
+    return [d, b, r.id];
+  });
+}).catch(() => {});
+</script>
+</body>
+</html>

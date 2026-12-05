@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fam;src:url(../docs/fonts/familjen-400-700-normal.woff2) format('woff2');font-weight:400 700}
+@font-face{font-family:Inst;src:url(../docs/fonts/instrument-400-700-normal.woff2) format('woff2');font-weight:400 700}
+@font-face{font-family:Mono;src:url(../docs/fonts/jetbrains-400-normal.woff2) format('woff2')}
+*{margin:0;box-sizing:border-box}
+body{width:1280px;height:640px;background:#eceef2;color:#1a1f29;font-family:Inst;overflow:hidden;position:relative}
+.t{position:absolute;left:84px;top:92px;width:520px}
+.mark{display:flex;align-items:center;gap:14px;font-family:Fam;font-size:28px;font-weight:700;margin-bottom:44px}
+.mark img{width:48px;height:48px}
+h1{font-family:Fam;font-size:68px;line-height:1.02;font-weight:700;letter-spacing:-.02em}
+p{margin-top:24px;font-size:25px;line-height:1.35;color:#5a6271}
+code{position:absolute;left:84px;bottom:72px;font-family:Mono;font-size:21px;color:#d81b58}
+.bench{position:absolute;left:640px;top:96px;width:600px;height:330px;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgb(26 31 41 / .18);background:#fff}
+.bench img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.top{clip-path:inset(0 50% 0 0)}
+.div{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#d81b58}
+.knob{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -16px;border-radius:50%;background:#d81b58;box-shadow:0 0 0 4px #fff}
+.lab{position:absolute;top:12px;font-size:14px;font-weight:600;background:#1a1f29;color:#fff;padding:3px 9px;border-radius:999px}
+.score{position:absolute;left:640px;top:458px;font-family:Fam;font-size:64px;font-weight:700;letter-spacing:-.02em}
+.score span{font-family:Inst;font-size:22px;font-weight:400;color:#5a6271;margin-left:12px}
+</style></head><body>
+<div class="t"><div class="mark"><img src="../docs/logo.svg" alt="">Designdrift</div>
+<h1>See where the build drifted from the design.</h1>
+<p>Figma frame or mockup vs the real app. A visual diff report, free and local.</p></div>
+<code>npx github:halilberkayy/designdrift</code>
+<div class="bench"><img src="../docs/demo/actual.png" alt=""><img class="top" src="../docs/demo/design.png" alt=""><div class="div"></div><div class="knob"></div><span class="lab" style="left:12px">Design</span><span class="lab" style="right:12px">Build</span></div>
+<div class="score">3.82%<span>of pixels drifted, 14 regions</span></div>
+</body></html>

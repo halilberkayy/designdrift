@@ -1,0 +1,149 @@
+{
+  "width": 1200,
+  "height": 661,
+  "design": {
+    "width": 1200,
+    "height": 661
+  },
+  "actual": {
+    "width": 1200,
+    "height": 653
+  },
+  "diffPixels": 30315,
+  "mismatch": 3.82,
+  "regions": [
+    {
+      "id": 1,
+      "x": 0,
+      "y": 648,
+      "w": 1200,
+      "h": 13,
+      "pixels": 9600,
+      "density": 61.5
+    },
+    {
+      "id": 2,
+      "x": 40,
+      "y": 128,
+      "w": 384,
+      "h": 136,
+      "pixels": 7906,
+      "density": 15.1
+    },
+    {
+      "id": 3,
+      "x": 824,
+      "y": 520,
+      "w": 144,
+      "h": 64,
+      "pixels": 3170,
+      "density": 34.4
+    },
+    {
+      "id": 4,
+      "x": 64,
+      "y": 520,
+      "w": 112,
+      "h": 64,
+      "pixels": 2437,
+      "density": 34
+    },
+    {
+      "id": 5,
+      "x": 440,
+      "y": 520,
+      "w": 120,
+      "h": 64,
+      "pixels": 2318,
+      "density": 30.2
+    },
+    {
+      "id": 6,
+      "x": 440,
+      "y": 472,
+      "w": 120,
+      "h": 24,
+      "pixels": 747,
+      "density": 25.9
+    },
+    {
+      "id": 7,
+      "x": 64,
+      "y": 472,
+      "w": 128,
+      "h": 32,
+      "pixels": 680,
+      "density": 16.6
+    },
+    {
+      "id": 8,
+      "x": 440,
+      "y": 408,
+      "w": 64,
+      "h": 48,
+      "pixels": 629,
+      "density": 20.5
+    },
+    {
+      "id": 9,
+      "x": 824,
+      "y": 472,
+      "w": 112,
+      "h": 32,
+      "pixels": 626,
+      "density": 17.5
+    },
+    {
+      "id": 10,
+      "x": 824,
+      "y": 408,
+      "w": 56,
+      "h": 48,
+      "pixels": 614,
+      "density": 22.8
+    },
+    {
+      "id": 11,
+      "x": 64,
+      "y": 360,
+      "w": 64,
+      "h": 24,
+      "pixels": 443,
+      "density": 28.8
+    },
+    {
+      "id": 12,
+      "x": 64,
+      "y": 408,
+      "w": 40,
+      "h": 48,
+      "pixels": 426,
+      "density": 22.2
+    },
+    {
+      "id": 13,
+      "x": 824,
+      "y": 360,
+      "w": 48,
+      "h": 24,
+      "pixels": 372,
+      "density": 32.3
+    },
+    {
+      "id": 14,
+      "x": 440,
+      "y": 360,
+      "w": 56,
+      "h": 24,
+      "pixels": 347,
+      "density": 25.8
+    }
+  ],
+  "notes": [
+    "Heights differ: design 661px, actual 653px. The shorter one is padded, so the extra area shows up as drift."
+  ],
+  "ignore": [],
+  "failAbove": null,
+  "passed": null,
+  "report": "index.html"
+}
