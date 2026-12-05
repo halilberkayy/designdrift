@@ -1,4 +1,4 @@
-<!-- groundfile:start hash=d9dddc8efa77 -->
+<!-- groundfile:start hash=c47cdc86272a -->
 # designdrift
 
 The design said 12px radius and 44px headings. The build shipped 4px and 40px, and nobody noticed until the designer did. Designdrift puts the design and the real app on top of each other and shows you exactly where they drifted apart.
@@ -48,6 +48,10 @@ Before you call a change done, run `pnpm test` and make sure it passes.
 ## Do not edit by hand
 
 - Lockfiles (`pnpm-lock.yaml`): change them through the package manager
+
+## Git
+
+- Default branch: `main`. Work on a branch; do not push to it directly unless asked.
 <!-- groundfile:end -->
 
 ## Notes for agents
