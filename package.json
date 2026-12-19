@@ -46,7 +46,7 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "playwright": "^1.65.2"
+    "playwright": "^1.66.0"
   },
   "peerDependencies": {
     "playwright": ">=1.40"
